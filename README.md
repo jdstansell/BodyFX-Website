@@ -65,7 +65,7 @@ for example `Home Page - Categories V5.png`. `<n>` goes up by one with each iter
 The site files themselves keep fixed names (`index.html` etc.), because their names are the
 page URLs. Their history is in git.
 
-Current versions: Home Page = V4 (full-screen intro, red strip, Treatment / Performance / Prevention).
+Current versions: Home Page = V5 (full-screen intro with "Details" cue, red strip, Treatment / Performance / Prevention).
 
 ## Images
 
