@@ -65,6 +65,8 @@ for example `Home Page - Categories V5.png`. `<n>` goes up by one with each iter
 The site files themselves keep fixed names (`index.html` etc.), because their names are the
 page URLs. Their history is in git.
 
+**Working version:** Home Page V11 is the current working version of `index.html` (set 2026-12-10). New iterations start from it.
+
 Current versions: Home Page = V11 (same design as V10, preview re-rendered with the photo stitched correctly; full-height intro; photo fades gradually from under the buttons to dark at the section bottom; compact StemWave card beside the intro, bottom aligned with the buttons; "Details" cue; red strip; Treatment / Performance / Prevention).
 
 ## Images
