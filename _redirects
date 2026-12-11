@@ -1,0 +1,12 @@
+# Old Square Online URLs -> new pages (301 = permanent, keeps Google rankings).
+# DRAFT: target page names follow the proposed site map, pending design sign-off.
+# /staff and /faqs-contact-us keep the same address (staff.html, faqs-contact-us.html),
+# so they need no redirect.
+
+/physicaltherapy-cupping-graston-bodywork-massagetherapy-massage-handtherapy-sportsperformance-shockwavetherapy  /physical-therapy  301
+/stemwave-shockwave-therapy-shockwavetherapy-stemwavetherapy-regenerativetherapy  /shockwave-therapy  301
+/nutrition-partnership-gifedhq  /sports-performance#nutrition  301
+
+# Empty Square shop pages
+/shop  /  301
+/shop/*  /  301

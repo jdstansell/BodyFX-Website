@@ -1,0 +1,17 @@
+{
+  // Static-only Worker: no script, Cloudflare serves the files in this folder.
+  "name": "bodyfx-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    // staff.html is served at /staff, which keeps the old Square URLs working.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+  // Add these after the zone is active in Cloudflare (see DNS-RECORDS.md).
+  // Until then, `wrangler deploy` publishes to bodyfx-website.<account>.workers.dev for review.
+  // ,"routes": [
+  //   { "pattern": "www.bodyfxmelbourne.com", "custom_domain": true },
+  //   { "pattern": "bodyfxmelbourne.com", "custom_domain": true }
+  // ]
+}
