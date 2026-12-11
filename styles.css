@@ -371,8 +371,15 @@ p { margin: 0 0 1em; }
   .hero__intro { grid-column: 1; grid-row: 1; }
   .feature { grid-column: 2; grid-row: 1; align-self: end; }
 }
-/* V8: intro is only as tall as its content (no full-screen height) */
-.hero--full { min-height: 0; }
-.hero--full .wrap { min-height: 0; padding: clamp(3rem, 7vh, 4.5rem) 0 6rem; }
-.hero__next { bottom: 1.2rem; }
-@media (max-width: 899px) { .hero--full .wrap { padding: 3rem 0 2.5rem; } }
+
+/* V9: photo stops just under the intro buttons; solid dark below (hides the table legs) */
+.hero__floor { display: none; }
+@media (min-width: 900px) {
+  .hero--full .wrap { grid-template-rows: auto 1fr; }
+  .hero__floor { display: block; grid-column: 1 / -1; grid-row: 2; position: relative; z-index: -1; }
+  .hero__floor::before {
+    content: ""; position: absolute; left: 50%; width: 100vw; transform: translateX(-50%);
+    top: 1.75rem; bottom: -400px;
+    background: linear-gradient(180deg, rgba(15, 15, 17, 0) 0, var(--ink) 3.5rem);
+  }
+}
