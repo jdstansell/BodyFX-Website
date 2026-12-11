@@ -1,0 +1,65 @@
+# BodyFX Sports Recovery & Rehab — website
+
+Redesign of https://www.bodyfxmelbourne.com (currently Square Online).
+
+**Status:** project setup and content capture. The page design hasn't been approved
+yet, so there are no HTML pages here.
+
+## How it's built
+
+- Plain static HTML/CSS. No framework, no build step. All files in this one folder, no subfolders.
+- Served by a **Cloudflare Worker with static assets** (`wrangler.jsonc`), with the domain attached as a Worker custom domain.
+- `nav.js`: phone menu toggle, kept in its own file so the CSP can forbid inline scripts.
+- `_headers`: CSP, HSTS, nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy.
+- `_redirects`: forwards old Square URLs to the new pages.
+- `.assetsignore`: keeps the docs and config files in this folder off the public site.
+
+| File | Purpose |
+|---|---|
+| `CONTENT.md` | Every piece of real business content from the current site, plus open conflicts |
+| `DNS-RECORDS.md` | DNS records to keep, records to replace, and the cutover order |
+| `_headers` | Security headers (draft until the design is final) |
+| `_redirects` | Old URL → new URL (draft, follows the proposed site map) |
+| `nav.js` | Phone menu |
+| `wrangler.jsonc` | Worker config (custom domains commented out until DNS moves) |
+
+## Proposed pages
+
+All in this folder. With `html_handling: auto-trailing-slash`, `staff.html` is served at `/staff`.
+
+- `index.html`: home, with a photo tile for each service linking to its page
+- `physical-therapy.html`: Diagnostic Evaluation, Graston, Dry Needling, Cupping
+- `sports-performance.html`: Movement Assessment, Performance Sessions, Gifted Nutrition (`#nutrition`)
+- `massage-therapy.html`
+- `hand-therapy.html`: Hand Therapy and Custom Splinting
+- `shockwave-therapy.html`
+- `staff.html`: same URL as today
+- `faqs-contact-us.html`: same URL as today
+- `blog.html` plus one `blog-<slug>.html` per post
+- `404.html`, `robots.txt`, `sitemap.xml`
+
+## Images
+
+- **Small images** (logo, icons, favicon) are embedded as data URIs.
+- **Photos should be separate files** (`.webp` with a `.jpg` fallback if needed), not data URIs. Data URIs are about 33% larger, can't be cached separately from the page, are downloaded again on every page that uses them, and delay the first paint. As files they lazy-load, cache for 30 days (see `_headers`), and Google Images can index them.
+
+## Run and deploy
+
+```sh
+npx wrangler dev        # local preview at http://localhost:8787
+npx wrangler deploy     # publish (to *.workers.dev until custom domains are enabled)
+```
+
+Then follow the cutover order in `DNS-RECORDS.md`.
+
+## Decisions still open
+
+1. Domain: www.bodyfxmelbourne.com stays canonical? (bodyfxfl.com already forwards to it.)
+2. Address: "Melbourne, FL 32904" (signature) vs "West Melbourne" (current home page).
+3. Kinesiotaping: put under Physical Therapy, or drop it?
+4. Movement Assessment: reuse the old "Sports Performance Assessment" text?
+5. Blog: owner-supplied posts, or drafts for review?
+6. Photos: massage, hand therapy/splinting, shockwave, sports performance; headshots for Chris, Alexis, Lauren, Leigh.
+7. Reviews: Google Business Profile link, or approved quotes?
+8. Fonts: Google Fonts, or self-hosted (stricter CSP, no third-party request)?
+9. Map: embedded Google Map, or a "Get directions" link only?

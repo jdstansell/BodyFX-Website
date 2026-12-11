@@ -1,0 +1,10 @@
+# Files in this folder that must NOT be served on the website.
+.git
+.gitignore
+.assetsignore
+.wrangler
+node_modules
+wrangler.jsonc
+README.md
+CONTENT.md
+DNS-RECORDS.md

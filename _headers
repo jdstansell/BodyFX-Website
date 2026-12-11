@@ -1,0 +1,28 @@
+# Security headers for every response (Cloudflare Workers static assets).
+# DRAFT: tighten after the design is final. Remove anything the site doesn't use:
+#  - fonts.googleapis.com / fonts.gstatic.com: only if we use Google Fonts.
+#    If fonts are self-hosted in this folder, change font-src to 'self' and drop
+#    the googleapis entry from style-src.
+#  - frame-src https://www.google.com: only if we embed a Google Map.
+#    A plain "Get directions" link needs no CSP entry.
+# Jane booking, Instagram, Facebook and Gifted Performance are plain links,
+# so they need no CSP entries.
+# JSON-LD (<script type="application/ld+json">) is a data block. CSP does not block it.
+# HSTS deliberately has no includeSubDomains or preload yet, because
+# mail.bodyfxmelbourne.com may still be served over plain HTTP.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), browsing-topics=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# Photos and fonts change rarely. Rename the file when you replace one.
+/*.jpg
+  Cache-Control: public, max-age=2592000
+/*.webp
+  Cache-Control: public, max-age=2592000
+/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
