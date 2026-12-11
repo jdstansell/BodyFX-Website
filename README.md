@@ -60,6 +60,7 @@ All in this folder. With `html_handling: auto-trailing-slash`, `staff.html` is s
 
 ## Preview screenshots: naming
 
+Preview images live in the `drafts/` folder, which is excluded from git (`.gitignore`) and from the website (`.assetsignore`).
 Every design iteration's preview image is saved as **`<Page> - <Topic> V<n>.png`**,
 for example `Home Page - Categories V5.png`. `<n>` goes up by one with each iteration of that page.
 The site files themselves keep fixed names (`index.html` etc.), because their names are the
