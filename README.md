@@ -58,6 +58,15 @@ All in this folder. With `html_handling: auto-trailing-slash`, `staff.html` is s
 - `blog.html` plus one `blog-<slug>.html` per post
 - `404.html`, `robots.txt`, `sitemap.xml`
 
+## Preview screenshots: naming
+
+Every design iteration's preview image is saved as **`<Page> - <Topic> V<n>.png`**,
+for example `Home Page - Categories V5.png`. `<n>` goes up by one with each iteration of that page.
+The site files themselves keep fixed names (`index.html` etc.), because their names are the
+page URLs. Their history is in git.
+
+Current versions: Home Page = V4 (full-screen intro, red strip, Treatment / Performance / Prevention).
+
 ## Images
 
 - **Small images** (logo, icons, favicon) are embedded as data URIs.
