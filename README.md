@@ -2,8 +2,25 @@
 
 Redesign of https://www.bodyfxmelbourne.com (currently Square Online).
 
-**Status:** project setup and content capture. The page design hasn't been approved
-yet, so there are no HTML pages here.
+**Status:** design preview. `index.html` and `physical-therapy.html` show the proposed design
+using the real content. The other pages are not built yet, so their links go nowhere for now.
+
+### Preview on your computer
+
+Opening the files by double-clicking mostly works, but browsers block self-hosted fonts on
+`file://` pages, so the headings fall back to a system font. To see it properly, run one of
+these in this folder and open the address it prints:
+
+```sh
+npx wrangler dev               # http://localhost:8787 (also applies _headers and _redirects)
+python -m http.server 8000     # http://localhost:8000
+```
+
+Photos are still loaded from the Square Online image server for the preview. They'll be saved
+into this folder before launch, and that server will then be removed from `_headers`.
+
+Links use `page.html` so the preview works from disk. Before launch they switch to clean URLs
+(`/physical-therapy`), which is what Cloudflare serves.
 
 ## How it's built
 
@@ -21,6 +38,9 @@ yet, so there are no HTML pages here.
 | `_headers` | Security headers (draft until the design is final) |
 | `_redirects` | Old URL → new URL (draft, follows the proposed site map) |
 | `nav.js` | Phone menu |
+| `styles.css` | All styles (colors from the logo) |
+| `index.html`, `physical-therapy.html` | Design preview pages |
+| `barlow-condensed-700.woff2`, `inter-var.woff2` | Self-hosted fonts (SIL OFL 1.1) |
 | `wrangler.jsonc` | Worker config (custom domains commented out until DNS moves) |
 
 ## Proposed pages
@@ -61,5 +81,5 @@ Then follow the cutover order in `DNS-RECORDS.md`.
 5. Blog: owner-supplied posts, or drafts for review?
 6. Photos: massage, hand therapy/splinting, shockwave, sports performance; headshots for Chris, Alexis, Lauren, Leigh.
 7. Reviews: Google Business Profile link, or approved quotes?
-8. Fonts: Google Fonts, or self-hosted (stricter CSP, no third-party request)?
+8. Fonts: self-hosted Barlow Condensed + Inter (SIL Open Font License, via Fontsource). OK?
 9. Map: embedded Google Map, or a "Get directions" link only?
