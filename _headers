@@ -1,17 +1,17 @@
 # Security headers for every response (Cloudflare Workers static assets).
-# DRAFT: tighten after the design is final. Remove anything the site doesn't use:
-#  - fonts.googleapis.com / fonts.gstatic.com: only if we use Google Fonts.
-#    If fonts are self-hosted in this folder, change font-src to 'self' and drop
-#    the googleapis entry from style-src.
-#  - frame-src https://www.google.com: only if we embed a Google Map.
-#    A plain "Get directions" link needs no CSP entry.
+# DRAFT: tighten after the design is final.
+#  - Fonts are self-hosted in this folder, so there is no Google Fonts entry.
+#  - img-src includes the Square Online image server ONLY for the design preview,
+#    while the pages still load photos from it. Remove it once the photos are
+#    saved into this folder.
+#  - frame-src https://www.google.com: only if we embed a Google Map; remove if not.
 # Jane booking, Instagram, Facebook and Gifted Performance are plain links,
 # so they need no CSP entries.
 # JSON-LD (<script type="application/ld+json">) is a data block. CSP does not block it.
 # HSTS deliberately has no includeSubDomains or preload yet, because
 # mail.bodyfxmelbourne.com may still be served over plain HTTP.
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://ec713c3f7d6fc006af0e.cdn6.editmysite.com; frame-src https://www.google.com; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
