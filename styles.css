@@ -500,3 +500,10 @@ p { margin: 0 0 1em; }
 @media (min-width: 1000px) and (max-width: 1199px) {
   .sw-about--3 .sw-expect { grid-column: 1 / -1; }
 }
+
+/* StemWave V11: compact booking band at the bottom (same style as the treatment-areas band) */
+.sw-band--cta { border-top: 1px solid var(--line); border-bottom: 0; }
+.sw-band__inner--cta .sw-band__head h2 { margin: 0; }
+@media (min-width: 900px) {
+  .sw-band__inner--cta { grid-template-columns: 1fr auto; gap: 2rem; }
+}
