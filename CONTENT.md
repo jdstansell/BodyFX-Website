@@ -52,6 +52,8 @@ Base: `https://ec713c3f7d6fc006af0e.cdn6.editmysite.com/uploads/b/ec713c3f7d6fc0
 - Nutrition: `gifted_1709224765.jpeg`
 - Open Graph: https://www.bodyfxmelbourne.com/uploads/b/be553dd0-1ba4-11eb-8d32-37fcb3383518/IMG_0858_NDcyMT.jpeg
 
+**Temporary:** `stemwave-machine.jpg` (StemWave page) is cropped from `media/Stemwave-machine.png`, which appears to come from another clinic's site. Replace with an official StemWave marketing image.
+
 **Missing:** photos for massage, hand therapy/splinting, shockwave, sports performance;
 headshots for Chris, Alexis, Lauren, Leigh.
 
