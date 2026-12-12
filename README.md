@@ -81,6 +81,25 @@ Shockwave Page = V9 (machine picture in the header; four columns: "What is it?" 
 - **Small images** (logo, icons, favicon) are embedded as data URIs.
 - **Photos should be separate files** (`.webp` with a `.jpg` fallback if needed), not data URIs. Data URIs are about 33% larger, can't be cached separately from the page, are downloaded again on every page that uses them, and delay the first paint. As files they lazy-load, cache for 30 days (see `_headers`), and Google Images can index them.
 
+## Deploy status (2026-12-12)
+
+The folder deploys as-is with `npx wrangler deploy` (tested with `wrangler deploy --dry-run` and `wrangler dev`).
+
+- **Published:** `index.html`, `physical-therapy.html`, `shockwave-therapy.html`, `404.html`, `styles.css`, `nav.js`,
+  the two fonts, `stemwave-machine.jpg`, `robots.txt`, `sitemap.xml`. Cloudflare reads `_headers` and `_redirects` and
+  doesn't serve them as files.
+- **Never published** (`.assetsignore`): docs, `wrangler.jsonc`, `.git`, `drafts/`, `media/`, `gitstart.bat` and other scripts.
+- **Checked:** all pages return 200; unknown pages show `404.html`; the old Square URLs redirect (301);
+  all security headers are sent; no CSP violations; fonts load.
+- **Custom domains** are still commented out in `wrangler.jsonc`, so a deploy goes to `bodyfx-website.<account>.workers.dev` for review.
+
+Before pointing www.bodyfxmelbourne.com at it:
+1. Build the remaining pages: sports-performance, massage-therapy, hand-therapy, staff, faqs-contact-us, blog.
+   Until then, those links show the 404 page, and the old `/staff` and `/faqs-contact-us` addresses would stop working.
+2. Save the photos into this folder instead of loading them from Square's image server, then remove that server from `_headers`.
+3. Switch links from `page.html` to `/page` (Cloudflare currently adds a redirect for `.html` links).
+4. Add the remaining pages to `sitemap.xml`.
+
 ## Run and deploy
 
 ```sh

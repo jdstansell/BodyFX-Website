@@ -470,3 +470,4 @@ p { margin: 0 0 1em; }
   .sw-about--4 .areas li { padding: .9rem .8rem .8rem; }
   .sw-about--4 .areas p { font-size: .82rem; }
 }
+.anchor { display: block; position: relative; top: -140px; visibility: hidden; }
