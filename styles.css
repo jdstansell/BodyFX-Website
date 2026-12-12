@@ -451,3 +451,22 @@ p { margin: 0 0 1em; }
   .sw-about--3 .areas h3 { font-size: 1.3rem; }
   .sw-about--3 .areas li { padding: 1.1rem 1rem 1rem; }
 }
+
+/* StemWave V9: four columns (What is it? | Benefits | Treatment areas | Typical Treatment) */
+.sw-expect .stats { grid-template-columns: 1fr; gap: .6rem; margin: 1rem 0 1.4rem; }
+.sw-expect .stats li { display: flex; align-items: baseline; gap: .8rem; padding: .8rem 1rem; }
+.sw-expect .stats b { font-size: 1.9rem; flex: none; }
+.sw-expect .stats span { margin: 0; font-size: .88rem; line-height: 1.35; }
+.sw-expect .prose p { font-size: .98rem; }
+@media (min-width: 1000px) {
+  .sw-about--4 .sw-areas { grid-column: auto; }   /* 2 x 2 arrangement of the four columns */
+}
+@media (min-width: 1280px) {
+  .sw-about--4 { width: min(100% - 2.5rem, 1400px); grid-template-columns: repeat(4, 1fr); gap: 1.8rem; }
+  .sw-about--4 h2 { font-size: 1.85rem; }
+  .sw-about--4 .lead, .sw-about--4 p { font-size: .95rem; }
+  .sw-about--4 .sw-benefits { padding: 1.5rem 1.3rem; }
+  .sw-about--4 .areas h3 { font-size: 1.1rem; }
+  .sw-about--4 .areas li { padding: .9rem .8rem .8rem; }
+  .sw-about--4 .areas p { font-size: .82rem; }
+}
