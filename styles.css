@@ -513,3 +513,20 @@ p { margin: 0 0 1em; }
 .sw-band__cta .eyebrow { margin-bottom: .25rem; }
 .sw-band__cta h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); margin: 0; }
 @media (min-width: 900px) { .sw-band__cta { grid-template-columns: 1fr auto; gap: 2rem; } }
+
+/* StemWave V14: booking card on the right of the band, smaller */
+.sw-book { grid-column: auto; border-top: 4px solid var(--red); margin: 0; padding: 1rem 1.1rem 1.1rem; background: #fff; border-radius: var(--radius); border-left: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: block; }
+.sw-book .eyebrow { font-size: .8rem; margin-bottom: .2rem; }
+.sw-book h2 { font-size: 1.25rem; line-height: 1.1; margin: 0 0 .8rem; }
+.sw-book .btn-row { flex-direction: column; gap: .45rem; }
+.sw-book .btn { width: 100%; font-size: .95rem; padding: .5rem .8rem; white-space: nowrap; }
+.areas--band2x2 { grid-template-columns: 1fr 1fr; }
+@media (min-width: 900px) {
+  .sw-band__inner--3 { grid-template-columns: minmax(0, 1.5fr) minmax(0, 250px); }
+  .sw-band__inner--3 .sw-band__head { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) {
+  .sw-band__inner--3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 250px); gap: 2rem; align-items: center; }
+  .sw-band__inner--3 .sw-band__head { grid-column: auto; }
+  .areas--band2x2 { grid-template-columns: 1fr 1fr; }
+}
