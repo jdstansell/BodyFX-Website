@@ -74,13 +74,16 @@ Home page also has: Instagram feed, Google map, contact form (Square + reCAPTCHA
 
 ## Services
 
-New structure requested by the owner:
+Service structure set by the owner (2026-12-12). Used on the home page:
 
-1. **Physical Therapy / Bodywork** — Diagnostic Evaluation, Graston Technique, Dry Needling, Cupping
-2. **Sports Performance / Movement Training** — Movement Assessment, Performance Sessions (+ Gifted Nutrition partnership)
-3. **Massage Therapy**
-4. **Hand Therapy and Custom Splinting**
-5. **Shockwave Therapy**
+1. **Physical Therapy**: Diagnostic Evaluation · Manual Therapy/Bodywork (Graston Technique, Cupping Therapy) · Dry Needling · Shockwave/StemWave Therapy · Corrective Exercises
+2. **Performance**: Movement Assessment · Performance/Training Sessions · Individualized Training Plans & Exercises · Nutrition Coaching (Gifted HQ)
+3. **Occupational Therapy**: Hand Therapy · Custom Splinting
+4. **Massage Therapy**: Therapeutic/Deep Tissue Massage · Lymphatic Drainage Massage
+
+Still needs owner-approved text (none on the current site): Corrective Exercises,
+Individualized Training Plans & Exercises, Therapeutic/Deep Tissue Massage, Lymphatic Drainage Massage,
+Movement Assessment.
 
 **CONFLICT:** Kinesiotaping is on the current services page but not in the new list.
 **CONFLICT:** "Movement Assessment" has no existing copy; nearest is "Sports Performance Assessment" (home page) below.

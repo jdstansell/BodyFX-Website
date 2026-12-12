@@ -383,3 +383,14 @@ p { margin: 0 0 1em; }
     background: linear-gradient(180deg, rgba(15, 15, 17, 0) 0%, rgba(15, 15, 17, .35) 35%, rgba(15, 15, 17, .75) 70%, var(--ink) 100%);
   }
 }
+
+/* V12: four service categories */
+@media (min-width: 700px) { .cats { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .cats { grid-template-columns: repeat(4, 1fr); } }
+.cat__img--none { background: radial-gradient(circle at 80% 15%, rgba(225, 38, 45, .55), transparent 55%), repeating-linear-gradient(135deg, #1b1b20 0 14px, #17171b 14px 28px); }
+.cat__img--none .photo-flag { color: #fff; }
+.cat__list a { align-items: flex-start; }
+.cat__list a::after { margin-top: .1em; }
+.cat__sub { display: block; font-weight: 400; font-size: .85rem; color: var(--muted); margin-top: .1rem; }
+.cat__label { display: block; }
+@media (min-width: 1200px) { .cats .cat h3 { font-size: 2.05rem; } }
