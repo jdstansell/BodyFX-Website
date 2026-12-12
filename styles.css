@@ -399,3 +399,20 @@ p { margin: 0 0 1em; }
 .feature__row { align-items: flex-end; }
 .feature__actions { display: flex; flex-direction: column; gap: .5rem; flex: none; }
 .feature__actions .btn { white-space: nowrap; justify-content: center; }
+
+/* StemWave page */
+.sw-logo { width: min(320px, 70vw); height: auto; margin: .3rem 0 1.4rem; }
+.hero--sw .hero__img { object-position: 40% 30%; }
+.areas { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.areas li { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--red); border-radius: var(--radius); padding: 1.4rem 1.4rem 1.2rem; }
+.areas h3 { font-size: 1.6rem; margin: 0 0 .3rem; }
+.areas p { margin: 0; color: var(--muted); }
+.checks--grid { margin: 0; }
+@media (min-width: 600px) { .checks--grid { grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; } }
+.stats { list-style: none; padding: 0; margin: 1.5rem 0 2.5rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.stats li { background: var(--ink); color: #fff; border-radius: var(--radius); padding: 1.4rem 1.5rem; }
+.stats b { display: block; font-family: var(--head); font-size: clamp(2.4rem, 4vw, 3.2rem); line-height: 1; color: #fff; }
+.stats span { display: block; margin-top: .4rem; color: var(--muted-on-dark); font-size: .95rem; }
+.prose { max-width: 72ch; }
+.prose p { color: var(--muted); font-size: 1.08rem; }
+.cta .lead a { color: var(--red-dark); font-weight: 600; }
