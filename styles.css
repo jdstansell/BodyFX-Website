@@ -507,3 +507,9 @@ p { margin: 0 0 1em; }
 @media (min-width: 900px) {
   .sw-band__inner--cta { grid-template-columns: 1fr auto; gap: 2rem; }
 }
+
+/* StemWave V13: booking row inside the "Where it can help" band */
+.sw-band__cta { grid-column: 1 / -1; display: grid; gap: 1rem; align-items: center; padding-top: 1.3rem; margin-top: .3rem; border-top: 1px solid var(--line); }
+.sw-band__cta .eyebrow { margin-bottom: .25rem; }
+.sw-band__cta h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); margin: 0; }
+@media (min-width: 900px) { .sw-band__cta { grid-template-columns: 1fr auto; gap: 2rem; } }
