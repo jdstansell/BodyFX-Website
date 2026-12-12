@@ -58,6 +58,11 @@ All in this folder. With `html_handling: auto-trailing-slash`, `staff.html` is s
 - `blog.html` plus one `blog-<slug>.html` per post
 - `404.html`, `robots.txt`, `sitemap.xml`
 
+## Working rule
+
+**Don't remove anything unless the owner says to.** If something seems like it should go, ask first.
+Changes add or adjust; removals need an explicit instruction.
+
 ## Preview screenshots: naming
 
 Preview images live in the `drafts/` folder, which is excluded from git (`.gitignore`) and from the website (`.assetsignore`).
@@ -66,9 +71,9 @@ for example `Home Page - Categories V5.png`. `<n>` goes up by one with each iter
 The site files themselves keep fixed names (`index.html` etc.), because their names are the
 page URLs. Their history is in git.
 
-**Working version:** Home Page V12 is the current working version of `index.html`. New iterations start from it.
+**Working version:** Home Page V13 is the current working version of `index.html`. New iterations start from it.
 
-Current versions: Home Page = V12 (V11 layout; services regrouped into Physical Therapy, Performance, Occupational Therapy, Massage Therapy).
+Current versions: Home Page = V13 (V12 with the "Treatment. Performance. Prevention." heading restored).
 
 ## Images
 
