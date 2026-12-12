@@ -432,3 +432,22 @@ p { margin: 0 0 1em; }
 .areas--2x2 { grid-template-columns: 1fr; }
 @media (min-width: 560px) { .areas--2x2 { grid-template-columns: 1fr 1fr; } }
 .areas--2x2 li { background: var(--paper-2); border-color: transparent; border-top-color: var(--red); }
+
+/* StemWave V5: three columns (What is it? | Treatment areas | Benefits) */
+.sw-about--3 { gap: 2.5rem; }
+.sw-about--3 h2 { font-size: clamp(1.9rem, 2.6vw, 2.4rem); }
+.sw-about--3 .lead { font-size: 1.05rem; }
+.sw-benefits { background: var(--ink); color: #fff; border-radius: var(--radius); padding: 1.8rem 1.6rem; }
+.sw-benefits p { color: var(--muted-on-dark); }
+.sw-benefits .checks { margin: 1.2rem 0 0; }
+.sw-benefits .checks li { color: #e7e7ec; }
+@media (min-width: 1000px) {
+  .sw-about--3 { grid-template-columns: 1fr 1fr; }
+  .sw-about--3 .sw-benefits { grid-column: 1 / -1; }
+}
+@media (min-width: 1200px) {
+  .sw-about--3 { grid-template-columns: 1fr 1fr 1fr; gap: 2.2rem; }
+  .sw-about--3 .sw-benefits { grid-column: auto; }
+  .sw-about--3 .areas h3 { font-size: 1.3rem; }
+  .sw-about--3 .areas li { padding: 1.1rem 1rem 1rem; }
+}
