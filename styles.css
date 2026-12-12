@@ -416,3 +416,6 @@ p { margin: 0 0 1em; }
 .prose { max-width: 72ch; }
 .prose p { color: var(--muted); font-size: 1.08rem; }
 .cta .lead a { color: var(--red-dark); font-weight: 600; }
+/* Image shown at its own proportions (no cropping) */
+.split__img--natural { aspect-ratio: auto; background: var(--ink); }
+.split__img--natural img { height: auto; }
