@@ -74,7 +74,7 @@ page URLs. Their history is in git.
 **Working version:** Home Page V14 is the current working version of `index.html`. New iterations start from it.
 
 Current versions: Home Page = V14 (V13 plus a Learn More button under Book Now in the StemWave feature card, linking to shockwave-therapy.html).
-Shockwave Page = V3 (V2 with the "spinetherapys.com" label cropped off the machine photo; temporary until an official StemWave image is found).
+Shockwave Page = V4 (machine picture moved into the header; "What is it?" and Common Treatment Areas combined, areas in a 2x2 grid; machine photo still temporary).
 
 ## Images
 
