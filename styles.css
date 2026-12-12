@@ -394,3 +394,8 @@ p { margin: 0 0 1em; }
 .cat__sub { display: block; font-weight: 400; font-size: .85rem; color: var(--muted); margin-top: .1rem; }
 .cat__label { display: block; }
 @media (min-width: 1200px) { .cats .cat h3 { font-size: 2.05rem; } }
+
+/* V14: Learn More button under Book Now in the feature card */
+.feature__row { align-items: flex-end; }
+.feature__actions { display: flex; flex-direction: column; gap: .5rem; flex: none; }
+.feature__actions .btn { white-space: nowrap; justify-content: center; }
