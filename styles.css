@@ -443,11 +443,11 @@ p { margin: 0 0 1em; }
 .sw-benefits .checks li { color: #e7e7ec; }
 @media (min-width: 1000px) {
   .sw-about--3 { grid-template-columns: 1fr 1fr; }
-  .sw-about--3 .sw-benefits { grid-column: 1 / -1; }
+  .sw-about--3 .sw-areas { grid-column: 1 / -1; }
 }
 @media (min-width: 1200px) {
   .sw-about--3 { grid-template-columns: 1fr 1fr 1fr; gap: 2.2rem; }
-  .sw-about--3 .sw-benefits { grid-column: auto; }
+  .sw-about--3 .sw-areas { grid-column: auto; }
   .sw-about--3 .areas h3 { font-size: 1.3rem; }
   .sw-about--3 .areas li { padding: 1.1rem 1rem 1rem; }
 }
