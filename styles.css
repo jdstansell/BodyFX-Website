@@ -530,3 +530,38 @@ p { margin: 0 0 1em; }
   .sw-band__inner--3 .sw-band__head { grid-column: auto; }
   .areas--band2x2 { grid-template-columns: 1fr 1fr; }
 }
+
+/* Remaining pages (sports performance, massage, hand therapy, staff, FAQs, blog) */
+
+/* Text the owner still has to supply: visible on review builds, easy to find */
+.copy-needed { margin: 0 0 1.4rem; padding: .9rem 1.1rem; border: 2px dashed #c9c9c4; border-radius: 12px; color: var(--muted); font-size: .95rem; background: #fafaf8; }
+.copy-needed b { display: block; font-family: var(--head); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--red-dark); font-size: .95rem; }
+.service__img.tile--nophoto { position: relative; color: #fff; }
+
+/* Short intro under the page header */
+.page-intro { padding: clamp(2.5rem, 6vw, 4rem) 0 0; }
+.page-intro .lead { max-width: 70ch; }
+.licenses { font-size: .9rem; color: var(--muted); }
+
+/* Staff */
+.staff { display: grid; gap: 1.5rem; }
+.staff__group { margin-top: clamp(2.5rem, 6vw, 4rem); }
+.staff__group:first-child { margin-top: 0; }
+.bio { display: grid; gap: 1.5rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem; scroll-margin-top: 100px; }
+@media (min-width: 760px) { .bio { grid-template-columns: 230px 1fr; gap: 2rem; padding: 1.5rem; } }
+.bio .person__img { border-radius: 10px; align-self: start; }
+.bio h3 { font-size: clamp(1.7rem, 2.6vw, 2.1rem); margin-bottom: .2rem; }
+.bio .role { color: var(--red-dark); font-weight: 600; font-size: .95rem; margin-bottom: .9rem; }
+.bio p { color: var(--muted); }
+.creds { list-style: none; padding: 0; margin: 0 0 1.2rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+.creds li { padding: .3rem .7rem; border-radius: 999px; background: var(--paper-2); font-size: .82rem; font-weight: 600; color: var(--text); }
+
+/* FAQs (no script: native details/summary) */
+.faq { display: grid; gap: .75rem; max-width: 860px; }
+.faq details { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem 1.3rem; font-family: var(--head); font-weight: 700; text-transform: uppercase; letter-spacing: .02em; font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.15; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--red); color: #fff; font-family: var(--body); font-size: 1.2rem; line-height: 1; transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details[open] summary { color: var(--red-dark); }
+.faq details > p { margin: 0; padding: 0 1.3rem 1.3rem; color: var(--muted); max-width: 70ch; }

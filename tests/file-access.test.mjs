@@ -16,14 +16,7 @@ import { SITE, isIgnored, listFiles, makeUpload } from "../make-upload.mjs";
 
 // Pages in the proposed site map (README.md) that are linked but not built yet.
 // Remove a name from this list once its page exists.
-const PENDING_PAGES = [
-  "sports-performance.html",
-  "massage-therapy.html",
-  "hand-therapy.html",
-  "staff.html",
-  "faqs-contact-us.html",
-  "blog.html",
-];
+const PENDING_PAGES = [];
 
 // Files that must never be reachable on the website.
 const MUST_BE_PRIVATE = [
@@ -168,4 +161,18 @@ test("the upload folder gets exactly the published files", () => {
   } finally {
     rmSync(target, { recursive: true, force: true });
   }
+});
+
+test("every link to a section (page.html#id) finds that section", () => {
+  const missing = [];
+  const pages = readdirSync(SITE).filter((f) => f.endsWith(".html") && !isIgnored(f));
+  const ids = new Map(pages.map((f) => [f, new Set([...readFileSync(join(SITE, f), "utf8").matchAll(/id="([^"]+)"/g)].map((m) => m[1]))]));
+  for (const from of pages) {
+    const text = readFileSync(join(SITE, from), "utf8");
+    for (const [, target, id] of text.matchAll(/href="([a-z0-9-]*.html)?#([^"]+)"/g)) {
+      const page = target || from;
+      if (ids.has(page) && !ids.get(page).has(id)) missing.push(`${from} -> ${page}#${id}`);
+    }
+  }
+  assert.deepEqual([...new Set(missing)], []);
 });

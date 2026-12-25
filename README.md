@@ -2,8 +2,9 @@
 
 Redesign of https://www.bodyfxmelbourne.com (currently Square Online).
 
-**Status:** design preview. `index.html` and `physical-therapy.html` show the proposed design
-using the real content. The other pages are not built yet, so their links go nowhere for now.
+**Status:** all pages built (2026-12-24), in testing. Every page uses the real content from `CONTENT.md`.
+Where the owner still has to supply text, the page shows a dashed **Text needed** box; where a photo is
+missing, it shows **Photo needed**. Search the HTML for `copy-needed` and `photo-flag` to find them.
 
 ### Preview on your computer
 
@@ -78,6 +79,8 @@ page URLs. Their history is in git.
 **Working version:** Home Page V14 is the current working version of `index.html`. New iterations start from it.
 
 Current versions: Home Page = V14 (V13 plus a Learn More button under Book Now in the StemWave feature card, linking to shockwave-therapy.html).
+Sports Performance, Massage Therapy, Hand Therapy, Staff, FAQs & Contact, Blog = V1 (first build, same design as Physical Therapy).
+Physical Therapy = V1 plus a Corrective Exercises section (the home page already linked to it).
 Shockwave Page = V14 (machine picture in the header; "Where it can help" band: heading | treatment areas 2x2 | small $49 booking card on the right; three columns: "What is it?" | Benefits | Typical Treatment in dark blue, bars ordered 6–10, 3–4, 10–15 min; machine photo still temporary).
 
 ## Images
@@ -89,7 +92,7 @@ Shockwave Page = V14 (machine picture in the header; "Where it can help" band: h
 
 Switched from a Cloudflare Worker to **Cloudflare Pages** on 2026-12-24. Tested locally with `wrangler pages dev`.
 
-- **Published** (the contents of `upload/`): `index.html`, `physical-therapy.html`, `shockwave-therapy.html`, `404.html`, `styles.css`, `nav.js`,
+- **Published** (the contents of `upload/`): all nine pages plus `404.html`, `styles.css`, `nav.js`,
   the two fonts, `stemwave-machine.jpg`, `robots.txt`, `sitemap.xml`. Cloudflare reads `_headers` and `_redirects` and
   doesn't serve them as files.
 - **Never published** (`.assetsignore`): docs, `wrangler.jsonc`, `.git`, `drafts/`, `media/`, `tests/`, `make-upload.*`, `gitstart.bat` and other scripts.
@@ -99,11 +102,11 @@ Switched from a Cloudflare Worker to **Cloudflare Pages** on 2026-12-24. Tested 
   `X-Robots-Tag: noindex` (`_headers`) so Google doesn't index it.
 
 Before pointing www.bodyfxmelbourne.com at it:
-1. Build the remaining pages: sports-performance, massage-therapy, hand-therapy, staff, faqs-contact-us, blog.
-   Until then, those links show the 404 page, and the old `/staff` and `/faqs-contact-us` addresses would stop working.
+1. Fill in the **Text needed** boxes: Individualized Training Plans, Therapeutic / Deep Tissue Massage,
+   Lymphatic Drainage Massage, Corrective Exercises.
 2. Save the photos into this folder instead of loading them from Square's image server, then remove that server from `_headers`.
 3. Switch links from `page.html` to `/page` (Pages currently adds a redirect for `.html` links).
-4. Add the remaining pages to `sitemap.xml`.
+4. Add blog posts to `sitemap.xml` as they're written.
 
 ## Run and deploy
 
@@ -133,9 +136,11 @@ Then follow the cutover order in `DNS-RECORDS.md`.
 1. Domain: www.bodyfxmelbourne.com stays canonical? (bodyfxfl.com already forwards to it.)
 2. Address: "Melbourne, FL 32904" (signature) vs "West Melbourne" (current home page).
 3. Kinesiotaping: put under Physical Therapy, or drop it?
-4. Movement Assessment: reuse the old "Sports Performance Assessment" text?
-5. Blog: owner-supplied posts, or drafts for review?
+4. Movement Assessment: reuse the old "Sports Performance Assessment" text? (Used for now.)
+5. Blog: owner-supplied posts, or drafts for review? (`blog.html` shows "No posts yet" for now.)
 6. Photos: massage, hand therapy/splinting, shockwave, sports performance; headshots for Chris, Alexis, Lauren, Leigh.
 7. Reviews: Google Business Profile link, or approved quotes?
 8. Fonts: self-hosted Barlow Condensed + Inter (SIL Open Font License, via Fontsource). OK?
-9. Map: embedded Google Map, or a "Get directions" link only?
+9. Map: embedded Google Map, or a "Get directions" link only? (Directions link only for now.)
+10. Courtney's bio: the Staff page uses the staff-page wording ("drove her to starting this business in order to advocate..."); the old home page had a shorter version.
+11. Per-service Jane booking links: service buttons go to the main booking page for now.
