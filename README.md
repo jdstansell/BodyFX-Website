@@ -79,8 +79,13 @@ page URLs. Their history is in git.
 **Working version:** Home Page V14 is the current working version of `index.html`. New iterations start from it.
 
 Current versions: Home Page = V14 (V13 plus a Learn More button under Book Now in the StemWave feature card, linking to shockwave-therapy.html).
-Sports Performance, Massage Therapy, Hand Therapy, Staff, FAQs & Contact, Blog = V1 (first build, same design as Physical Therapy).
-Physical Therapy = V1 plus a Corrective Exercises section (the home page already linked to it).
+Sports Performance Page = V2 (heading "Sports Performance" on one line, no eyebrow; lead "Increase speed, strength, agility, power, mobility, endurance, and injury resistance."; header buttons Book Online | Call | Meet the Staff; StemWave poster cropped off the gym photo; the four areas as columns directly under the header, lined up with subgrid: picture | text | Chris Boldrin name block | centered Book buttons; column 3 Gifted Performance logo, column 4 Gifted HQ logo with Book Online + Learn More at Gifted; no subnav, no bottom CTA band).
+Physical Therapy Page = V2 (V1 plus a Corrective Exercises section; heading without "in Melbourne, FL").
+Massage Therapy Page, Hand Therapy Page = V2 (V1 with the heading shortened: no "in Melbourne, FL").
+Staff Page = V2 (heading "Meet the BodyFX Team" on one line; lead starts "Physical Therapist"; header background: silhouettes traced from the Brett, Courtney and Kirstie photos (staff-team-silhouettes.svg); owners side by side, then Kirstie + Chris two across, then Alexis, Lauren, Leigh three across; in each card name/role/credentials beside the photo, bio under the photo, Book buttons lined up along the bottom of each row; Brett and Courtney photos re-cropped and hosted locally with glare softened; Chris's bio condensed, old version kept in CONTENT.md).
+FAQs & Contact, Blog = V1 (first build, same design as Physical Therapy).
+Column layouts: Book buttons line up across cards in the same row (Sports Performance columns, Staff cards).
+Page headings: only the home page says "Melbourne, FL"; the other pages keep it in the <title> for local search.
 Shockwave Page = V14 (machine picture in the header; "Where it can help" band: heading | treatment areas 2x2 | small $49 booking card on the right; three columns: "What is it?" | Benefits | Typical Treatment in dark blue, bars ordered 6–10, 3–4, 10–15 min; machine photo still temporary).
 
 ## Images

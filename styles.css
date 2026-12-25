@@ -594,3 +594,24 @@ p { margin: 0 0 1em; }
 .hero--sp h1 { max-width: none; }   /* "Sports Performance" on one line (wraps only on the narrowest phones rather than overflow) */
 .cat__img--light { background: #fff; border-bottom: 1px solid var(--line); }   /* Gifted Performance logo (dark + pink, made for white) */
 .cat__img--light img { padding: 10% 7%; }
+
+/* Staff: cards in columns. Owners and Kirstie + Chris two across; Alexis, Lauren, Leigh three across.
+   Name, role and credentials sit beside the photo; the bio starts directly under the photo. */
+.staff--cols + .staff--cols { margin-top: 1.5rem; }
+@media (min-width: 1000px) {
+  .staff--cols-2 { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .staff--cols-3 { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+  .staff--cols .bio { grid-template-columns: 170px 1fr; grid-template-rows: auto 1fr auto; gap: 0 1.5rem; }   /* photo + name | bio | Book button */
+  .staff--cols-3 .bio { grid-template-columns: 110px 1fr; gap: 0 1.1rem; padding: 1.3rem; }
+  .staff--cols-3 .bio h3 { font-size: 1.6rem; }
+  .staff--cols-3 .person__img--none span { font-size: 2.6rem; }
+  .staff--cols .bio > div:last-child { display: contents; }
+  .staff--cols .bio .person__img { grid-column: 1; grid-row: 1; margin-bottom: 1.2rem; }
+  .staff--cols .bio__head { grid-column: 2; grid-row: 1; }
+  .staff--cols .bio .creds { gap: .3rem; margin-bottom: .8rem; }
+  .staff--cols .bio .creds li { padding: .2rem .55rem; font-size: .76rem; }   /* compact, so they fit beside the photo */
+  .staff--cols .bio__text { grid-column: 1 / -1; grid-row: 2; }
+  .staff--cols .bio .btn { grid-column: 1 / -1; grid-row: 3; justify-self: start; align-self: end; margin-top: .4rem; }   /* Book buttons line up across each row of cards */
+}
+.hero--staff h1 { max-width: none; }   /* "Meet the BodyFX Team" on one line */
+.hero--staff .hero__img { opacity: .9; object-position: 85% center; }   /* team silhouettes sit to the right of the heading */

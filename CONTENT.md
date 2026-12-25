@@ -206,6 +206,22 @@ Kirstie is an Occupational Therapist who graduated with her MS degree in 2015. S
 Book: https://bodyfxmelbourne.janeapp.com/#/staff_member/16
 Christopher Boldrin is a licensed Physical Therapist Assistant and Certified Strength and Conditioning Specialist through the NSCA with nearly a decade of experience in physical therapy, strength and conditioning, and sports performance. He has worked with professional athletes from the NFL, NBA, MLB, and NHL, as well as collegiate athletes across a wide variety of sports and positions. While he has extensive experience with high-level athletes, Christopher believes these principles are valuable for everyone, from competitive athletes to active adults simply looking to move better, feel better, and stay active. Whether recovering from an injury, returning to sport, pursuing a fitness goal, or simply wanting to move better, Christopher is passionate about helping people become stronger, more confident, and more capable for the long term.
 
+**Bio drafts (2026-12-24):**
+
+*Current, as on staff.html (the owner removed the "Whether recovering from an injury…" sentence):*
+
+> Christopher Boldrin is a licensed Physical Therapist Assistant and Certified Strength and Conditioning Specialist through the NSCA with nearly a decade of experience in physical therapy, strength and conditioning, and sports performance. He has worked with professional athletes from the NFL, NBA, MLB, and NHL, as well as collegiate athletes across a wide variety of sports and positions.
+>
+> While he has extensive experience with high-level athletes, Christopher believes these principles are valuable for everyone, from competitive athletes to active adults simply looking to move better, feel better, and stay active.
+
+*Suggested condensed version (~60 words, same facts, nothing added). CHOSEN 2026-12-24, with "the same approach to everyone" changed to "the same techniques for diverse needs"; now on staff.html:*
+
+> Chris is a licensed Physical Therapist Assistant and NSCA Certified Strength and Conditioning Specialist with nearly a decade of experience in physical therapy, strength and conditioning, and sports performance. He has worked with NFL, NBA, MLB, and NHL athletes and collegiate athletes across many sports, and brings the same approach to everyone, from competitive athletes to active adults who want to move better, feel better, and stay active.
+
+*Shorter option (~35 words):*
+
+> Chris is a licensed PTA and NSCA Certified Strength and Conditioning Specialist with nearly a decade in physical therapy and sports performance. He has trained NFL, NBA, MLB, NHL, and collegiate athletes, and helps everyone move better and stay active.
+
 ### Alexis Yearby, LMT, CLT (MA98026)
 Book: https://bodyfxmelbourne.janeapp.com/#/staff_member/019ee12e-c809-7c93-9edb-be516f58722d
 Alexis is a licensed massage therapist with extensive background and knowledge in the human body. "I'm passionate about therapeutic touch and believe massage therapy is a necessity, not a luxury. I tailor each session to individual needs, providing effective manual tissue manipulation for your specific goals. Driven by a passion for empowering others to achieve their full potential, I began as an Army OTA which led me to pursue further education, culminating in a BS degree in exercise and sports science and massage therapy certification. I am thrilled to be working towards becoming a certified health and wellness coach, where I can further utilize my diverse skills to make a profound impact on the lives of individuals and communities. My current specialties include medical massage, cupping, hot stone therapy, taping, lymphatic drainage, and relaxation massage. I look forward to the opportunity to work with you!"
