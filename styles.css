@@ -565,3 +565,32 @@ p { margin: 0 0 1em; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details[open] summary { color: var(--red-dark); }
 .faq details > p { margin: 0; padding: 0 1.3rem 1.3rem; color: var(--muted); max-width: 70ch; }
+
+/* Sports Performance header and Training Sessions photo: crop the StemWave poster off the right of the gym photo.
+   The photo is drawn wider than the header and pinned to the left, so its right
+   quarter (the poster) falls outside and the gym fills the whole width. */
+.hero--sp .hero__img { width: 137%; max-width: none; right: auto; object-position: 0 59%; }
+.cat__img--sp img { width: 137%; max-width: none; right: auto; object-position: 0 55%; }
+
+/* Sports Performance: the four areas as columns directly under the header */
+.sp-areas { padding: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 4.5rem); }
+.sp-cols { display: grid; gap: 1.25rem; align-items: stretch; }
+@media (min-width: 700px) { .sp-cols { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .sp-cols { grid-template-columns: repeat(4, 1fr); } }
+/* Each column spans four rows of the parent grid (picture | text | name block | buttons) and
+   shares them through subgrid, so the name blocks and the buttons line up across the columns. */
+.sp-col { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; scroll-margin-top: 100px; }
+.sp-col__text { padding: 1.5rem 1.5rem 0; border-top: 4px solid var(--red); }
+.sp-col .num { font-family: var(--head); color: var(--red); font-size: 1rem; letter-spacing: .14em; }
+.sp-col h2 { font-size: clamp(1.6rem, 2.2vw, 1.9rem); margin: .1rem 0 .7rem; }
+.sp-col p { color: var(--muted); font-size: .95rem; }
+.sp-col .copy-needed { font-size: .88rem; }
+.sp-col .providers { margin: .4rem 1.5rem 0; padding: .9rem 1rem; align-self: start; }
+.sp-col .providers a { font-size: .85rem; }
+.sp-col__btns { padding: 1.2rem 1.5rem 1.7rem; gap: .5rem; align-self: start; justify-content: center; }   /* buttons centered in the column */
+.cat__img--logo { background: var(--ink); }   /* Gifted HQ logo is white + red, made for dark backgrounds */
+.cat__img--logo img { object-fit: contain; padding: 14% 12%; }
+.cat__img--logo::after { display: none; }
+.hero--sp h1 { max-width: none; }   /* "Sports Performance" on one line (wraps only on the narrowest phones rather than overflow) */
+.cat__img--light { background: #fff; border-bottom: 1px solid var(--line); }   /* Gifted Performance logo (dark + pink, made for white) */
+.cat__img--light img { padding: 10% 7%; }
