@@ -7,3 +7,6 @@ desktop.ini
 
 # Design preview screenshots (kept locally, not in git)
 drafts/
+
+# Upload folder for Cloudflare Pages (rebuilt by make-upload.mjs)
+upload/

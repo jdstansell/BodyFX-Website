@@ -1,4 +1,6 @@
 # Files in this folder that must NOT be served on the website.
+# make-upload.mjs leaves these out of the upload/ folder that goes to Cloudflare Pages.
+# (Pages itself doesn't read this file, so always upload upload/, never this folder.)
 .git
 .gitignore
 .assetsignore
@@ -8,6 +10,10 @@ wrangler.jsonc
 README.md
 CONTENT.md
 DNS-RECORDS.md
+
+# The upload folder itself and the script that builds it
+upload
+make-upload.mjs
 
 # Design preview screenshots: never publish
 drafts
@@ -23,3 +29,7 @@ gitstart.bat
 desktop.ini
 Thumbs.db
 .DS_Store
+
+# Tests and archives: never publish
+tests
+*.zip

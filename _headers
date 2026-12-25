@@ -1,4 +1,4 @@
-# Security headers for every response (Cloudflare Workers static assets).
+# Security headers for every response (Cloudflare Pages).
 # DRAFT: tighten after the design is final.
 #  - Fonts are self-hosted in this folder, so there is no Google Fonts entry.
 #  - img-src includes the Square Online image server ONLY for the design preview,
@@ -26,3 +26,9 @@
   Cache-Control: public, max-age=2592000
 /*.woff2
   Cache-Control: public, max-age=31536000, immutable
+
+# The bodyfx-website.pages.dev address is for review only: keep it out of Google
+# so it never competes with www.bodyfxmelbourne.com. (Preview deployments already
+# get this from Pages.)
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex

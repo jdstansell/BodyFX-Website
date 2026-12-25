@@ -29,13 +29,12 @@ settings. Otherwise, change them at register.com.
 
 | Type | Name | Current value | New |
 |---|---|---|---|
-| A | @ | 199.34.228.160 | Delete; the Worker custom domain creates its own record |
-| A | www | 199.34.228.160 | Delete; the Worker custom domain creates its own record |
+| A | @ | 199.34.228.160 | Delete; the Pages custom domain creates a CNAME to `bodyfx-website.pages.dev` |
+| A | www | 199.34.228.160 | Delete; the Pages custom domain creates a CNAME to `bodyfx-website.pages.dev` |
 | A | ftp | 199.34.228.160 | Square Online FTP, almost certainly unused. Delete after cutover |
 
-Cloudflare won't attach a Worker custom domain while an A or CNAME record already
-exists for that name. Delete the `@` and `www` A records first, then add the custom
-domains to the Worker.
+The old A records for `@` and `www` clash with the CNAME records that Pages creates. Delete them
+first, then add the custom domains in the Pages project (Custom domains tab).
 
 ### Not found (worth fixing, but not needed for the website)
 
@@ -56,10 +55,10 @@ points at the domain name, not at Square.
 
 ## Cutover order
 
-1. Deploy the Worker and check it on its `*.workers.dev` URL.
+1. Deploy to Cloudflare Pages and check it at `bodyfx-website.pages.dev`.
 2. Add bodyfxmelbourne.com to Cloudflare and re-create every **Keep** record above.
 3. Change the nameservers at the registrar to the two Cloudflare gives you. Wait for the zone to show Active.
-4. Delete the `@` and `www` A records. Add `bodyfxmelbourne.com` and `www.bodyfxmelbourne.com` as Worker custom domains.
+4. Delete the `@` and `www` A records. Add `bodyfxmelbourne.com` and `www.bodyfxmelbourne.com` as custom domains in the Pages project (`bodyfx-website` → Custom domains).
 5. SSL/TLS → Edge Certificates: turn on **Always Use HTTPS**.
 6. Add a Redirect Rule: `bodyfxmelbourne.com/*` → `https://www.bodyfxmelbourne.com/${1}` (301), so there is one canonical host. Google has indexed the www version.
 7. Send a test email to and from the domain. Check that Search Console still verifies.

@@ -12,24 +12,27 @@ Opening the files by double-clicking mostly works, but browsers block self-hoste
 these in this folder and open the address it prints:
 
 ```sh
-npx wrangler dev               # http://localhost:8787 (also applies _headers and _redirects)
-python -m http.server 8000     # http://localhost:8000
+node make-upload.mjs; npx wrangler pages dev   # http://localhost:8788 (also applies _headers and _redirects)
+python -m http.server 8000                     # http://localhost:8000
 ```
 
 Photos are still loaded from the Square Online image server for the preview. They'll be saved
 into this folder before launch, and that server will then be removed from `_headers`.
 
 Links use `page.html` so the preview works from disk. Before launch they switch to clean URLs
-(`/physical-therapy`), which is what Cloudflare serves.
+(`/physical-therapy`), which is what Cloudflare Pages serves.
 
 ## How it's built
 
 - Plain static HTML/CSS. No framework, no build step. All files in this one folder, no subfolders.
-- Served by a **Cloudflare Worker with static assets** (`wrangler.jsonc`), with the domain attached as a Worker custom domain.
+- Hosted on **Cloudflare Pages** (Direct Upload project `bodyfx-website`), with the domain attached as a Pages custom domain.
+  No GitHub auto-deploy while we're testing: each deploy is a manual upload (see Run and deploy).
 - `nav.js`: phone menu toggle, kept in its own file so the CSP can forbid inline scripts.
 - `_headers`: CSP, HSTS, nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy.
 - `_redirects`: forwards old Square URLs to the new pages.
-- `.assetsignore`: keeps the docs and config files in this folder off the public site.
+- `.assetsignore`: the list of files in this folder that stay off the public site.
+- `make-upload.mjs`: copies everything *not* in `.assetsignore` into `upload/`, the folder that goes to Pages.
+  Pages publishes every file it's given, so always upload `upload/`, never the main folder.
 
 | File | Purpose |
 |---|---|
@@ -41,7 +44,8 @@ Links use `page.html` so the preview works from disk. Before launch they switch 
 | `styles.css` | All styles (colors from the logo) |
 | `index.html`, `physical-therapy.html` | Design preview pages |
 | `barlow-condensed-700.woff2`, `inter-var.woff2` | Self-hosted fonts (SIL OFL 1.1) |
-| `wrangler.jsonc` | Worker config (custom domains commented out until DNS moves) |
+| `wrangler.jsonc` | Pages config (project name, upload folder) |
+| `make-upload.mjs`, `make-upload.bat` | Build the `upload/` folder (not in git, not published) |
 
 ## Proposed pages
 
@@ -81,31 +85,46 @@ Shockwave Page = V14 (machine picture in the header; "Where it can help" band: h
 - **Small images** (logo, icons, favicon) are embedded as data URIs.
 - **Photos should be separate files** (`.webp` with a `.jpg` fallback if needed), not data URIs. Data URIs are about 33% larger, can't be cached separately from the page, are downloaded again on every page that uses them, and delay the first paint. As files they lazy-load, cache for 30 days (see `_headers`), and Google Images can index them.
 
-## Deploy status (2026-12-12)
+## Deploy status (2026-12-24)
 
-The folder deploys as-is with `npx wrangler deploy` (tested with `wrangler deploy --dry-run` and `wrangler dev`).
+Switched from a Cloudflare Worker to **Cloudflare Pages** on 2026-12-24. Tested locally with `wrangler pages dev`.
 
-- **Published:** `index.html`, `physical-therapy.html`, `shockwave-therapy.html`, `404.html`, `styles.css`, `nav.js`,
+- **Published** (the contents of `upload/`): `index.html`, `physical-therapy.html`, `shockwave-therapy.html`, `404.html`, `styles.css`, `nav.js`,
   the two fonts, `stemwave-machine.jpg`, `robots.txt`, `sitemap.xml`. Cloudflare reads `_headers` and `_redirects` and
   doesn't serve them as files.
-- **Never published** (`.assetsignore`): docs, `wrangler.jsonc`, `.git`, `drafts/`, `media/`, `gitstart.bat` and other scripts.
-- **Checked:** all pages return 200; unknown pages show `404.html`; the old Square URLs redirect (301);
-  all security headers are sent; no CSP violations; fonts load.
-- **Custom domains** are still commented out in `wrangler.jsonc`, so a deploy goes to `bodyfx-website.<account>.workers.dev` for review.
+- **Never published** (`.assetsignore`): docs, `wrangler.jsonc`, `.git`, `drafts/`, `media/`, `tests/`, `make-upload.*`, `gitstart.bat` and other scripts.
+- **Checked:** all pages return 200; `.html` links redirect to the clean URL; unknown pages show `404.html`;
+  the old Square URLs redirect (301); security headers are sent; docs and source photos return 404.
+- **No custom domain yet**, so a deploy goes to `bodyfx-website.pages.dev` for review. That address sends
+  `X-Robots-Tag: noindex` (`_headers`) so Google doesn't index it.
 
 Before pointing www.bodyfxmelbourne.com at it:
 1. Build the remaining pages: sports-performance, massage-therapy, hand-therapy, staff, faqs-contact-us, blog.
    Until then, those links show the 404 page, and the old `/staff` and `/faqs-contact-us` addresses would stop working.
 2. Save the photos into this folder instead of loading them from Square's image server, then remove that server from `_headers`.
-3. Switch links from `page.html` to `/page` (Cloudflare currently adds a redirect for `.html` links).
+3. Switch links from `page.html` to `/page` (Pages currently adds a redirect for `.html` links).
 4. Add the remaining pages to `sitemap.xml`.
 
 ## Run and deploy
 
+Build the upload folder first, every time: `node make-upload.mjs` (or double-click `make-upload.bat`).
+Then publish it one of two ways:
+
+- **Drag and drop:** Cloudflare dashboard → Workers & Pages → `bodyfx-website` → Create deployment → drop the `upload` folder.
+  (First time: Create → Pages → Upload assets, name the project `bodyfx-website`.)
+- **Command line:**
+
 ```sh
-npx wrangler dev        # local preview at http://localhost:8787
-npx wrangler deploy     # publish (to *.workers.dev until custom domains are enabled)
+npx wrangler pages dev                                 # local preview at http://localhost:8788
+npx wrangler pages deploy                              # publish to bodyfx-website.pages.dev
+npx wrangler pages deploy --branch test                # or a separate test copy at test.bodyfx-website.pages.dev
 ```
+
+Check before every deploy: `node --test tests/file-access.test.mjs`.
+
+**GitHub auto-deploy later:** Cloudflare can't connect an existing Direct Upload project to GitHub. When we're
+ready, create a new Pages project from the GitHub repo and move the custom domains to it. Its build settings will
+be: no framework, build command `node make-upload.mjs`, output directory `upload`.
 
 Then follow the cutover order in `DNS-RECORDS.md`.
 
