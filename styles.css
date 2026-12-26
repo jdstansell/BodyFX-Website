@@ -403,6 +403,7 @@ p { margin: 0 0 1em; }
 /* StemWave page */
 .sw-logo { width: min(320px, 70vw); height: auto; margin: .3rem 0 1.4rem; }
 .hero--sw .hero__img { object-position: 40% 30%; }
+.hero--mt .hero__img { object-position: 60% 88%; }   /* massage table sits low in the photo */
 .areas { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .areas li { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--red); border-radius: var(--radius); padding: 1.4rem 1.4rem 1.2rem; }
 .areas h3 { font-size: 1.6rem; margin: 0 0 .3rem; }
@@ -577,6 +578,13 @@ p { margin: 0 0 1em; }
 .sp-cols { display: grid; gap: 1.25rem; align-items: stretch; }
 @media (min-width: 700px) { .sp-cols { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1200px) { .sp-cols { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1200px) { .sp-cols--2 { grid-template-columns: repeat(2, 1fr); } }   /* hand therapy: two treatments side by side */
+/* Hand therapy cards: title on top, photo inset inside the card */
+.sp-col.ht-col { grid-row: span 5; border-top: 4px solid var(--red); }
+.ht-col__head { padding: 1.4rem 1.5rem 1rem; }
+.ht-col .ht-col__head h2 { margin-bottom: 0; }
+.ht-col__img { margin: 0 1.5rem; border-radius: calc(var(--radius) - 4px); }
+.ht-col .sp-col__text { border-top: 0; padding-top: 1.2rem; }
 /* Each column spans four rows of the parent grid (picture | text | name block | buttons) and
    shares them through subgrid, so the name blocks and the buttons line up across the columns. */
 .sp-col { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; scroll-margin-top: 100px; }
