@@ -1,9 +1,7 @@
 # Security headers for every response (Cloudflare Pages).
 # DRAFT: tighten after the design is final.
 #  - Fonts are self-hosted in this folder, so there is no Google Fonts entry.
-#  - img-src includes the Square Online image server ONLY for the design preview,
-#    while the pages still load photos from it. Remove it once the photos are
-#    saved into this folder.
+#  - Photos are all saved in this folder, so img-src is just self (and data: URIs).
 #  - frame-src https://www.google.com: only if we embed a Google Map; remove if not.
 # Jane booking, Instagram, Facebook and Gifted Performance are plain links,
 # so they need no CSP entries.
@@ -11,7 +9,7 @@
 # HSTS deliberately has no includeSubDomains or preload yet, because
 # mail.bodyfxmelbourne.com may still be served over plain HTTP.
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://ec713c3f7d6fc006af0e.cdn6.editmysite.com; frame-src https://www.google.com; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-src https://www.google.com; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

@@ -17,8 +17,9 @@ node make-upload.mjs; npx wrangler pages dev   # http://localhost:8788 (also app
 python -m http.server 8000                     # http://localhost:8000
 ```
 
-Photos are still loaded from the Square Online image server for the preview. They'll be saved
-into this folder before launch, and that server will then be removed from `_headers`.
+All photos are saved in this folder; nothing loads from Square. The full-size originals live in
+`media/` (never published, not in git) so they can be edited and re-exported; the web-sized copies
+the pages use sit in the main folder under the same names.
 
 Links use `page.html` so the preview works from disk. Before launch they switch to clean URLs
 (`/physical-therapy`), which is what Cloudflare Pages serves.
@@ -107,11 +108,9 @@ Switched from a Cloudflare Worker to **Cloudflare Pages** on 2026-12-24. Tested 
   `X-Robots-Tag: noindex` (`_headers`) so Google doesn't index it.
 
 Before pointing www.bodyfxmelbourne.com at it:
-1. Fill in the **Text needed** boxes: Individualized Training Plans, Therapeutic / Deep Tissue Massage,
-   Lymphatic Drainage Massage, Corrective Exercises.
-2. Save the photos into this folder instead of loading them from Square's image server, then remove that server from `_headers`.
-3. Switch links from `page.html` to `/page` (Pages currently adds a redirect for `.html` links).
-4. Add blog posts to `sitemap.xml` as they're written.
+1. Fill in the **Text needed** boxes: Individualized Training Plans, Corrective Exercises.
+2. Switch links from `page.html` to `/page` (Pages currently adds a redirect for `.html` links).
+3. Add blog posts to `sitemap.xml` as they're written.
 
 ## Run and deploy
 

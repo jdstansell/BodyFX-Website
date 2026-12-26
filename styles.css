@@ -593,25 +593,30 @@ p { margin: 0 0 1em; }
 .ht-col__img { margin: 0 1.5rem; border-radius: calc(var(--radius) - 4px); }
 .ht-col .sp-col__text { border-top: 0; padding-top: 1.2rem; }
 
-/* Massage page: treatment | photo | treatment */
-.mt-areas { padding: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 4.5rem); }
+/* Massage page: two treatment cards, each with its photo, over the treatment room */
+.mt-areas { padding: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 4.5rem); background: linear-gradient(rgba(15, 15, 17, .62), rgba(15, 15, 17, .62)), url("massage-background.jpg") center bottom / cover; }   /* treatment room photo behind the columns */
+.mt-areas { padding-bottom: clamp(8rem, 22vw, 16rem); }   /* room for the massage table to show below the cards */
 .mt-grid { display: grid; gap: 1.25rem; }
-.mt-col { display: grid; align-content: start; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--red); border-radius: var(--radius); padding: 1.4rem 1.5rem 1.6rem; scroll-margin-top: 100px; }
+.mt-col { display: grid; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--red); border-radius: var(--radius); overflow: hidden; scroll-margin-top: 100px; }
+.mt-col__img { position: relative; aspect-ratio: 2 / 3; background: var(--paper-2); }   /* whole photo on phones */
+.mt-col__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mt-col__body { display: flex; flex-direction: column; padding: 1.3rem 1.4rem 1.4rem; }
 .mt-col .num { font-family: var(--head); color: var(--red); font-size: 1rem; letter-spacing: .14em; }
-.mt-col h2 { font-size: clamp(1.6rem, 2.2vw, 1.9rem); margin: .1rem 0 .7rem; }
-.mt-col__text p { color: var(--muted); font-size: .98rem; }
-.mt-col .providers { margin: .4rem 0 0; padding: .9rem 1rem; align-self: start; }
-.mt-col__btns { padding-top: 1.2rem; justify-content: center; align-self: end; }
-.mt-photo { display: grid; gap: 1.25rem; }
-.mt-photo img { width: 100%; height: auto; border-radius: var(--radius); }   /* whole photos, no cropping */
-.mt-room { border-radius: var(--radius); overflow: hidden; aspect-ratio: 3 / 2; }
-.mt-room img { width: 100%; height: 100%; object-fit: cover; }
+.mt-col h2 { font-size: clamp(1.4rem, 2vw, 1.7rem); margin: .1rem 0 .6rem; }
+.mt-col__text p { color: var(--muted); font-size: .92rem; margin-bottom: .9rem; }
+.mt-col .copy-needed { font-size: .86rem; }
+.mt-col .providers { margin: auto 0 0; padding: .8rem .9rem; }   /* provider box and button sit at the bottom of the card */
+.mt-col .providers a { font-size: .85rem; }
+.mt-col__btns { padding-top: 1rem; justify-content: center; }
+@media (min-width: 700px) {
+  .mt-col { grid-template-columns: 40% 1fr; }   /* photo on the left, as tall as the card */
+  .mt-col__img { aspect-ratio: auto; min-height: 100%; }
+  #therapeutic-massage .mt-col__img img { object-position: 15% center; }   /* keep the BodyFX logo and therapist in view */
+  #lymphatic-drainage .mt-col__img img { object-position: 80% center; }
+}
 @media (min-width: 1000px) {
-  .mt-grid { grid-template-columns: 1fr minmax(0, .7fr) 1fr; grid-template-rows: auto 1fr auto auto; }   /* cards stretch to the bottom of the photos */
-  .mt-col { grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: stretch; }   /* text, provider box and button line up across both cards */
-  .mt-photo { grid-column: 2; grid-row: 1 / span 4; align-self: start; }
-  .mt-room { grid-column: 1 / -1; aspect-ratio: 21 / 8; margin-top: .25rem; }
-  .mt-room img { object-position: center 70%; }   /* table and room, not the ceiling */
+  .mt-grid { grid-template-columns: 1fr minmax(2rem, .85fr) 1fr; width: min(100% - 4rem, 1500px); max-width: none; }   /* cards out to the sides, room photo showing in the middle */
+  #lymphatic-drainage { grid-column: 3; }
 }
 /* Each column spans four rows of the parent grid (picture | text | name block | buttons) and
    shares them through subgrid, so the name blocks and the buttons line up across the columns. */
