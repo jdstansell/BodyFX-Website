@@ -600,6 +600,7 @@ p { margin: 0 0 1em; }
   .sp-cols--3 > .sp-col { grid-column: span 2; }
   .sp-cols--3 > .sp-col:nth-child(4) { grid-column: 2 / span 2; }
 }
+.sp-cols--3 > .sp-col { scroll-margin-top: 150px; }   /* clear the sticky header and the tag bar */
 #corrective-exercises .cat__img img { object-position: center 22%; }   /* portrait photo: keep the band and raised hand in view */
 /* Hand therapy cards: title on top, photo inset inside the card */
 .sp-col.ht-col { grid-row: span 5; border-top: 4px solid var(--red); }
