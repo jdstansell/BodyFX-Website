@@ -168,6 +168,8 @@ p { margin: 0 0 1em; }
 .proof ul { list-style: none; margin: 0; padding: 1.1rem 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem 1.5rem; }
 .proof li { font-family: var(--head); text-transform: uppercase; letter-spacing: .05em; font-size: 1rem; line-height: 1.2; display: flex; align-items: flex-start; gap: .55rem; }
 .proof li::before { content: ""; margin-top: .35em; width: 8px; height: 8px; background: #fff; transform: rotate(45deg); flex: none; }
+.proof a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.proof a:hover, .proof a:focus-visible { text-decoration-thickness: 2px; }
 @media (min-width: 900px) { .proof ul { grid-template-columns: repeat(4, auto); justify-content: space-between; } }
 
 /* Section headings */
@@ -390,6 +392,12 @@ p { margin: 0 0 1em; }
   }
 }
 
+/* Home intro is shortened by the red proof bar so the bar shows without scrolling */
+:root { --proof-h: 5.6rem; }   /* proof bar: two rows on phones */
+@media (min-width: 900px) { :root { --proof-h: 3.6rem; } }   /* one row on desktop */
+.hero--full { min-height: calc(100vh - 76px - var(--proof-h)); min-height: calc(100svh - 76px - var(--proof-h)); }
+@media (min-width: 900px) { .hero--full .wrap { min-height: calc(100vh - 76px - var(--proof-h)); min-height: calc(100svh - 76px - var(--proof-h)); } }
+
 /* V12: four service categories */
 @media (min-width: 700px) { .cats { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1200px) { .cats { grid-template-columns: repeat(4, 1fr); } }
@@ -566,7 +574,7 @@ p { margin: 0 0 1em; }
 
 /* FAQs (no script: native details/summary) */
 .faq { display: grid; gap: .75rem; max-width: 860px; }
-.faq details { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.faq details { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); scroll-margin-top: 100px; }
 .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem 1.3rem; font-family: var(--head); font-weight: 700; text-transform: uppercase; letter-spacing: .02em; font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.15; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--red); color: #fff; font-family: var(--body); font-size: 1.2rem; line-height: 1; transition: transform .2s; }
@@ -586,6 +594,13 @@ p { margin: 0 0 1em; }
 @media (min-width: 700px) { .sp-cols { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1200px) { .sp-cols { grid-template-columns: repeat(4, 1fr); } }
 @media (min-width: 1200px) { .sp-cols--2 { grid-template-columns: repeat(2, 1fr); } }   /* hand therapy: two treatments side by side */
+/* Physical therapy: five treatments, three across; the last two sit centered under the first three */
+@media (min-width: 1000px) {
+  .sp-cols--3 { grid-template-columns: repeat(6, 1fr); }
+  .sp-cols--3 > .sp-col { grid-column: span 2; }
+  .sp-cols--3 > .sp-col:nth-child(4) { grid-column: 2 / span 2; }
+}
+#corrective-exercises .cat__img img { object-position: center 22%; }   /* portrait photo: keep the band and raised hand in view */
 /* Hand therapy cards: title on top, photo inset inside the card */
 .sp-col.ht-col { grid-row: span 5; border-top: 4px solid var(--red); }
 .ht-col__head { padding: 1.4rem 1.5rem 1rem; }

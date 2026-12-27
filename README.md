@@ -108,7 +108,7 @@ Switched from a Cloudflare Worker to **Cloudflare Pages** on 2026-12-24. Tested 
   `X-Robots-Tag: noindex` (`_headers`) so Google doesn't index it.
 
 Before pointing www.bodyfxmelbourne.com at it:
-1. Fill in the **Text needed** boxes: Individualized Training Plans, Corrective Exercises.
+1. Fill in the **Text needed** box: Individualized Training Plans.
 2. Switch links from `page.html` to `/page` (Pages currently adds a redirect for `.html` links).
 3. Add blog posts to `sitemap.xml` as they're written.
 

@@ -37,3 +37,18 @@
   if (desktop.addEventListener) desktop.addEventListener('change', onChange);
   else if (desktop.addListener) desktop.addListener(onChange);
 })();
+
+// FAQ deep links (e.g. faqs-contact-us.html#insurance-reimbursement): open the
+// linked <details> so the answer is showing, not just its question.
+(function () {
+  function openTarget() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') {
+      el.open = true;
+      el.scrollIntoView();
+    }
+  }
+  openTarget();
+  window.addEventListener('hashchange', openTarget);
+})();
